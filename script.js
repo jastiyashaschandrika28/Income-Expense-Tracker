@@ -121,13 +121,34 @@ if (filter !== "all") {
             amount.textContent = "- ₹" + transaction.amount;
         }
 
-        item.appendChild(name);
-        item.appendChild(details);
-        item.appendChild(amount);
+        // Create delete button
+const deleteButton = document.createElement("button");
 
-        list.appendChild(item);
+deleteButton.textContent = "Delete";
+deleteButton.className = "delete-btn";
+
+deleteButton.addEventListener("click", function() {
+    deleteTransaction(transaction.id);
+});
+
+// Add elements to transaction card
+item.appendChild(name);
+item.appendChild(details);
+item.appendChild(amount);
+item.appendChild(deleteButton);
+
+list.appendChild(item);
     }
 }
 document.getElementById("filter").addEventListener(
     "change", displayTransactions
 );
+function deleteTransaction(id) {
+
+    transactions = transactions.filter(
+        transaction => transaction.id !== id
+    );
+
+    displayTransactions();
+    updateSummary();
+}
