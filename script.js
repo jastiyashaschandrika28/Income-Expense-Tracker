@@ -71,7 +71,6 @@ form.addEventListener("submit", function(event) {
     displayTransactions();
     updateSummary();
 
-    console.log(transactions);
 
 
     // Clear the form
@@ -118,7 +117,7 @@ if (filter !== "all") {
     list.innerHTML = "";
 
     if (filteredTransactions.length === 0) {
-        list.innerHTML = "<p>No transactions yet.</p>";
+        list.innerHTML = '<p id="empty-state">No transactions found.</p>';
         return;
     }
 
