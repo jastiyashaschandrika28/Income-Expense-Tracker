@@ -177,3 +177,11 @@ footer {
         font-size: 24px;
     }
 }
+.edit-btn {
+    background-color: #4338ca;
+    margin-right: 10px;
+}
+
+.edit-btn:hover {
+    background-color: #312e81;
+}

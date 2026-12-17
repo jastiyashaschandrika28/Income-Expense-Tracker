@@ -3,6 +3,7 @@
 let transactions = JSON.parse(
     localStorage.getItem("transactions")
 ) || [];
+let editId = null;
 
 // Access the HTML form
 const form = document.getElementById("transaction-form");
@@ -33,6 +34,9 @@ form.addEventListener("submit", function(event) {
     error.textContent = "";
 
     // Create a transaction object
+    if (editId === null) {
+
+    // Add new transaction
     const transaction = {
         id: Date.now(),
         description: description,
@@ -42,8 +46,26 @@ form.addEventListener("submit", function(event) {
         date: date
     };
 
-    // Add transaction to array
     transactions.push(transaction);
+
+} else {
+
+    // Update existing transaction
+    const transaction = transactions.find(
+        t => t.id === editId
+    );
+
+    transaction.description = description;
+    transaction.amount = amount;
+    transaction.type = type;
+    transaction.category = category;
+    transaction.date = date;
+
+    editId = null;
+
+    form.querySelector("button").textContent =
+        "Add Transaction";
+}
 
     saveTransactions();
     displayTransactions();
@@ -132,11 +154,21 @@ deleteButton.className = "delete-btn";
 deleteButton.addEventListener("click", function() {
     deleteTransaction(transaction.id);
 });
+const editButton = document.createElement("button");
+
+editButton.textContent = "Edit";
+
+editButton.className = "edit-btn";
+
+editButton.addEventListener("click", function() {
+    editTransaction(transaction.id);
+});
 
 // Add elements to transaction card
 item.appendChild(name);
 item.appendChild(details);
 item.appendChild(amount);
+item.appendChild(editButton);
 item.appendChild(deleteButton);
 
 list.appendChild(item);
@@ -146,6 +178,13 @@ document.getElementById("filter").addEventListener(
     "change", displayTransactions
 );
 function deleteTransaction(id) {
+    if (editId === id) {
+    editId = null;
+    form.reset();
+
+    form.querySelector("button").textContent =
+        "Add Transaction";
+}
 
     transactions = transactions.filter(
         transaction => transaction.id !== id
@@ -161,5 +200,35 @@ function saveTransactions() {
         JSON.stringify(transactions)
     );
 }
+function editTransaction(id) {
+
+    const transaction = transactions.find(
+        t => t.id === id
+    );
+
+    document.getElementById("description").value =
+        transaction.description;
+
+    document.getElementById("amount").value =
+        transaction.amount;
+
+    document.getElementById("type").value =
+        transaction.type;
+
+    document.getElementById("category").value =
+        transaction.category;
+
+    document.getElementById("date").value =
+        transaction.date;
+
+    editId = id;
+
+    form.querySelector("button").textContent =
+        "Update Transaction";
+
+    form.scrollIntoView();
+}
+
 displayTransactions();
 updateSummary();
+
