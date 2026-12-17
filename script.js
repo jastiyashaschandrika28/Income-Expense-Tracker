@@ -1,6 +1,8 @@
 
 // Array to store transactions
-let transactions = [];
+let transactions = JSON.parse(
+    localStorage.getItem("transactions")
+) || [];
 
 // Access the HTML form
 const form = document.getElementById("transaction-form");
@@ -43,7 +45,7 @@ form.addEventListener("submit", function(event) {
     // Add transaction to array
     transactions.push(transaction);
 
-
+    saveTransactions();
     displayTransactions();
     updateSummary();
 
@@ -149,6 +151,15 @@ function deleteTransaction(id) {
         transaction => transaction.id !== id
     );
 
+    saveTransactions();
     displayTransactions();
     updateSummary();
 }
+function saveTransactions() {
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
+    );
+}
+displayTransactions();
+updateSummary();
