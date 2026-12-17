@@ -1,0 +1,179 @@
+
+/* Basic page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #4338ca;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Main container */
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+/* Summary cards */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card h2 {
+    font-size: 18px;
+}
+
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.income {
+    color: green;
+}
+
+.expense {
+    color: red;
+}
+
+.balance {
+    color: #4338ca;
+}
+
+/* Form and history sections */
+.transaction-section,
+.history-section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 16px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #4338ca;
+}
+
+/* Buttons */
+button {
+    background-color: #4338ca;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #312e81;
+}
+
+button:focus {
+    outline: 2px solid black;
+    outline-offset: 2px;
+}
+
+/* Error message */
+#error-message {
+    color: red;
+}
+
+/* Transaction history */
+#filter {
+    margin-top: 10px;
+}
+
+#empty-state {
+    text-align: center;
+    color: gray;
+    padding: 20px;
+}
+
+.transaction-item {
+    padding: 15px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+.income-text {
+    color: green;
+}
+
+.expense-text {
+    color: red;
+}
+
+.delete-btn {
+    background-color: red;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    color: gray;
+}
+
+/* Tablet view */
+@media (max-width: 1023px) {
+    main {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 10px;
+    }
+}
+
+/* Mobile view */
+@media (max-width: 767px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
